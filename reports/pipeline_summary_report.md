@@ -10,7 +10,7 @@ The HR Data Pipeline successfully consolidated records from the GlobalTech HRIS,
 
 ## Data Quality Summary
 - **Missing Emails:** 0.0%
-- **Missing Departments:** 0.0%
+- **Missing Departments:** 0.31%
 
 ## Visualizations
 The following visualizations were generated in the reports directory:
