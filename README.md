@@ -1,5 +1,13 @@
 # HR Data Integration Pipeline
 
+![Python Tests](https://github.com/ericmaniraguha/eric-maniraguha-data-engineer-assessment/actions/workflows/python-tests.yml/badge.svg)
+![Python Version](https://img.shields.io/badge/python-3.14-blue)
+![Pandas](https://img.shields.io/badge/pandas-3.0-green)
+![Tests](https://img.shields.io/badge/tests-5%20passed-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Status](https://img.shields.io/badge/status-active-success)
+![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen)
+
 ## Overview
 
 GlobalTech Corp recently acquired AcquiredCo, a 3,000-person software company. As part of the post-acquisition integration process, HR leadership requires a unified and reliable employee dataset to support workforce planning, payroll migration, benefits verification, and compliance reporting.

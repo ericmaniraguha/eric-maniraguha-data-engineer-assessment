@@ -1,4 +1,5 @@
 import os
+import sys
 import logging
 import pandas as pd
 
@@ -26,9 +27,11 @@ def main():
     logger.info("Starting HR Data Pipeline")
     ensure_directories()
     
-    logger.info("\n\n-" * 40)
-    logger.info("PHASE 1: Extraction")
-    logger.info("-" * 40)
+    print("")
+    print("-" * 50)
+    print("PHASE 1: Extraction")
+    print("-" * 50)
+    sys.stdout.flush()
     zip_source = r"C:\Users\ericm\OneDrive\Documents\Data\Data.zip"
     extracted_source_dir = r"C:\Users\ericm\OneDrive\Documents\Data\Data"
     
@@ -50,14 +53,18 @@ def main():
         logger.error("Source data not found.")
         return
         
-    logger.info("\n\n-" * 40)
-    logger.info("PHASE 2: Loading")
-    logger.info("-" * 40)
+    print("")
+    print("-" * 50)
+    print("PHASE 2: Loading")
+    print("-" * 50)
+    sys.stdout.flush()
     datasets = load_all_raw_data(DATA_RAW_DIR)
     
-    logger.info("\n\n-" * 40)
-    logger.info("PHASE 3: Transformation")
-    logger.info("-" * 40)
+    print("")
+    print("-" * 50)
+    print("PHASE 3: Transformation")
+    print("-" * 50)
+    sys.stdout.flush()
     golden_df = harmonize_employee_data(datasets)
     
     if golden_df.empty:
@@ -80,9 +87,11 @@ def main():
         
     benefits_df = datasets.get('benefits_enrollment', pd.DataFrame())
     
-    logger.info("\n\n-" * 40)
-    logger.info("PHASE 4: Matching & Validation")
-    logger.info("-" * 40)
+    print("")
+    print("-" * 50)
+    print("PHASE 4: Matching & Validation")
+    print("-" * 50)
+    sys.stdout.flush()
     golden_df = flag_duplicates(golden_df)
     
     # 4b. Ghost Detection
@@ -92,9 +101,11 @@ def main():
     quality_report = validate_data_quality(golden_df)
     quality_df = generate_quality_report(quality_report)
     
-    logger.info("\n\n-" * 40)
-    logger.info("PHASE 5: Output & Reporting")
-    logger.info("-" * 40)
+    print("")
+    print("-" * 50)
+    print("PHASE 5: Output & Reporting")
+    print("-" * 50)
+    sys.stdout.flush()
     from src.reporting.visualization import generate_visualizations
     from src.reporting.generate_report import create_summary_report
     
@@ -117,20 +128,22 @@ def main():
     # Generate Summary Markdown Report
     create_summary_report(golden_df, ghosts_df, quality_report, REPORTS_DIR)
     
-    logger.info("\n\n-" * 40)
-    logger.info("HR Data Pipeline Complete!")
-    logger.info("-" * 40)
-    logger.info("OUTPUT FILES GENERATED:")
-    logger.info(f" - {golden_path}")
+    sys.stdout.flush()
+    print("")
+    print("-" * 50)
+    print("HR Data Pipeline Complete!")
+    print("-" * 50)
+    print("OUTPUT FILES GENERATED:")
+    print(f" - {golden_path}")
     if not ghosts_df.empty:
-        logger.info(f" - {ghosts_path}")
-    logger.info(f" - {quality_path}")
-    logger.info(f" - {os.path.join(REPORTS_DIR, 'headcount_by_department.png')}")
-    logger.info(f" - {os.path.join(REPORTS_DIR, 'avg_salary_by_department.png')}")
-    logger.info(f" - {os.path.join(REPORTS_DIR, 'headcount_by_country.png')}")
-    logger.info(f" - {os.path.join(REPORTS_DIR, 'salary_distribution.png')}")
-    logger.info(f" - {os.path.join(REPORTS_DIR, 'salary_vs_bonus.png')}")
-    logger.info(f" - {os.path.join(REPORTS_DIR, 'pipeline_summary_report.md')}")
+        print(f" - {ghosts_path}")
+    print(f" - {quality_path}")
+    print(f" - {os.path.join(REPORTS_DIR, 'headcount_by_department.png')}")
+    print(f" - {os.path.join(REPORTS_DIR, 'avg_salary_by_department.png')}")
+    print(f" - {os.path.join(REPORTS_DIR, 'headcount_by_country.png')}")
+    print(f" - {os.path.join(REPORTS_DIR, 'salary_distribution.png')}")
+    print(f" - {os.path.join(REPORTS_DIR, 'salary_vs_bonus.png')}")
+    print(f" - {os.path.join(REPORTS_DIR, 'pipeline_summary_report.md')}")
 
 if __name__ == "__main__":
     main()
