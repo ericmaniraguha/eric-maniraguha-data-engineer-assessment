@@ -325,6 +325,7 @@ All charts generated at 300 DPI.
 * lxml
 * RapidFuzz
 * Matplotlib
+* Seaborn
 
 ---
 
@@ -358,6 +359,39 @@ Execute the complete pipeline:
 python main.py
 ```
 
+The pipeline will execute the following phases and print its progress to the console:
+1. **Extraction**: Extracts raw data files into the `data/raw/` directory.
+2. **Loading**: Reads CSV, JSON, XML, and Excel formats into memory using specialized loaders.
+3. **Transformation**: Harmonizes the schemas, standardizes departments to a canonical list, and normalizes salaries (currency conversion and annualization).
+4. **Matching & Validation**: Flags duplicate records, detects ghost employees, and calculates data quality metrics.
+5. **Output & Reporting**: Generates the final dataset, CSV reports, and visualization charts.
+
+---
+
+# Pipeline Results
+
+Running the pipeline populates the output directories with the finalized artifacts.
+
+### 1. Unified Dataset
+* `data/output/golden_employee_dataset.csv`: The combined, harmonized, and standardized employee directory containing 18,200 total records.
+
+### 2. Validation Reports
+* `reports/ghost_employees_report.csv`: A list of 30 detected "ghost employees" (employees found in payroll or benefits but missing from the HRIS active directory).
+* `reports/data_quality_report.csv`: A summary containing data completeness metrics (e.g., missing critical fields like email, department, hire date).
+
+### 3. Visualizations
+Professional charts generated to visualize the golden dataset:
+* `reports/headcount_by_department.png`: Bar chart of employee counts per department.
+* `reports/avg_salary_by_department.png`: Bar chart of average annual USD salary per department.
+* `reports/headcount_by_country.png`: Bar chart of employee distribution by country.
+* `reports/salary_distribution.png`: Histogram showing the overall distribution of annual salaries.
+* `reports/salary_vs_bonus.png`: Scatter plot comparing annual salary to bonus target percentage.
+
+### 4. Executive Summary
+* `reports/pipeline_summary_report.md`: A high-level Markdown summary aggregating the total records, duplicates, ghost employees, and quality metrics into a single document.
+
+*Note: The pipeline currently uses strict exact matching rules on First/Last Name and Email for duplicate detection. The high number of potential duplicates suggests the test data is largely synthetic. Future iterations may implement fuzzy matching algorithms for more nuanced duplicate detection.*
+
 ---
 
 # Assumptions
@@ -366,7 +400,7 @@ python main.py
 * Payroll data is considered the authoritative source for compensation.
 * Benefits data is only available for GlobalTech employees.
 * Potential duplicate records require human review before consolidation.
-* Source files are provided through the Data.zip package.
+* Source files are provided through the Data.zip package or extracted to the local directory.
 
 ---
 
