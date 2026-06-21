@@ -3,3 +3,4 @@ openpyxl>=3.1.5
 lxml
 matplotlib
 seaborn>=0.13.2
+pytest
